@@ -1,0 +1,30 @@
+Package: biolabrun
+Type: Package
+Title: Client for the 'BioLab.run' Public API
+Version: 0.1.0
+Authors@R: person("BioLab.run", role = c("aut", "cre", "cph"),
+    email = "hi@biolab.run")
+Description: Reads workspaces, projects, samples, pipeline runs, events and
+    project files from the 'BioLab.run' genomics platform's public API
+    <https://biolab.run>, registers samples, manages webhook endpoints,
+    downloads files in verified ranges and checks webhook signatures. Lists
+    page with a cursor and every list has a variant that returns all items as
+    one data frame. Rate-limit and server errors are retried with back-off.
+License: Apache License (>= 2)
+URL: https://biolab.run, https://github.com/BioLab-Systems/biolab-sdk-r
+BugReports: https://github.com/BioLab-Systems/biolab-sdk-r/issues
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports:
+    httr2 (>= 1.0.0),
+    jsonlite,
+    openssl,
+    stats,
+    utils
+Suggests:
+    processx,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

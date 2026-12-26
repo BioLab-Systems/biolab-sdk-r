@@ -13,7 +13,7 @@ The package is not on CRAN yet. From a checkout of this repository:
 
 ```sh
 Rscript -e 'install.packages(c("httr2", "jsonlite", "openssl"))'
-R CMD INSTALL r        # from the repository root
+R CMD INSTALL .
 ```
 
 ## Example
@@ -72,16 +72,16 @@ testthat, processx (to start the stand-in server) and withr.
 
 ## Tests
 
-The tests start the shared stand-in API, `../testserver/server.py`, so they
+Run these commands from the repository root. The tests start the stand-in
+API, `testserver/server.py`, so they
 need `python3`, and read the shared webhook cases from
-`../testdata/webhooks.json`. They find both by walking up from the working
+`testdata/webhooks.json`. They find both by walking up from the working
 directory, or from `BIOLAB_SDK_ROOT`; without them those tests are skipped.
 
 ```sh
-cd r
 Rscript -e 'testthat::test_local()'
 # or the full package check:
-R CMD build . && BIOLAB_SDK_ROOT=$PWD/.. R CMD check --no-manual biolabrun_0.1.0.tar.gz
+R CMD build . && BIOLAB_SDK_ROOT="$PWD" R CMD check --no-manual biolabrun_0.1.0.tar.gz
 ```
 
 `roxygen2::roxygenise()` regenerates `NAMESPACE` and `man/` from the comments
